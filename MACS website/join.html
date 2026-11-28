@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join | MACS@GT</title>
+  <meta name="description" content="How to join MACS@GT: no application, just show up.">
+  <link rel="icon" href="assets/logo.png">
+  <!-- Theme before first paint (no flash); html.js enables scroll reveals -->
+  <script>
+    (function () {
+      var r = document.documentElement; r.classList.add("js");
+      try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") r.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&display=swap"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Header: identical on every page ===== -->
+  <nav class="nav" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="index.html" aria-label="MACS@GT home">
+        <img class="logo-light" src="assets/logo-light.png" alt="macs@GT" width="62" height="45">
+        <img class="logo-dark" src="assets/logo.png" alt="macs@GT" width="62" height="45">
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="events.html">Events</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="join.html" class="nav-cta">Join</a></li>
+        </ul>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <!-- ===== End header ===== -->
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Join</h1>
+        <p>No application. Just show up.</p>
+      </div>
+    </section>
+
+    <section class="section-tight wash">
+      <div class="container">
+        <h2 class="visually-hidden">How to join</h2>
+        <div class="grid">
+          <article class="card glass card-hover reveal">
+            <span class="pixel row-num">01</span>
+            <h3>Join the GroupMe</h3>
+            <p>Our main chat for event reminders and quick updates.</p>
+            <a class="link" href="#">Open GroupMe</a> <!-- TODO -->
+          </article>
+          <article class="card glass card-hover reveal">
+            <span class="pixel row-num">02</span>
+            <h3>Get on the mailing list</h3>
+            <p>Emails about upcoming workshops, with RSVP links.</p>
+            <a class="link" href="#">Sign up</a> <!-- TODO: Google Form -->
+          </article>
+          <article class="card glass card-hover reveal">
+            <span class="pixel row-num">03</span>
+            <h3>Follow us on GT Engage</h3>
+            <p>Join our official org page to stay on the roster.</p>
+            <a class="link" href="#">MACS on Engage</a> <!-- TODO -->
+          </article>
+          <article class="card glass card-hover reveal">
+            <span class="pixel row-num">04</span>
+            <h3>Come to an event</h3>
+            <p>Any workshop or social is a fine first one.</p>
+            <a class="link" href="events.html">See events</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wash">
+      <div class="container">
+        <h2 class="reveal">FAQ</h2>
+        <div class="faq">
+          <details class="glass reveal">
+            <summary>Do I need to apply?</summary>
+            <p>No. Join the GroupMe and come to an event.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Do I have to be a Math or CS major?</summary>
+            <p>No, MACS is open to every Georgia Tech student.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Do workshops need prior experience?</summary>
+            <p>Most don't; they're built so anyone can follow along.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Is there a time commitment?</summary>
+            <p>Come when you can: workshops are self-contained, so missing one won't put you behind.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Where can I find slides from a workshop I missed?</summary>
+            <p>Slides and code are on the <a class="link" href="resources.html">Resources page</a>.</p>
+          </details>
+          <details class="glass reveal">
+            <summary>Can I help run the club?</summary>
+            <p>Yes, email any officer on the <a class="link" href="about.html">About page</a> to lead a workshop or join the board.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer: identical on every page ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html" aria-label="MACS@GT home"><img class="footer-logo logo-light" src="assets/logo-light.png" alt="" width="41" height="30"><img class="footer-logo logo-dark" src="assets/logo.png" alt="" width="41" height="30"></a>
+      <ul>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="join.html">Join</a></li>
+        <!-- TODO: replace # with real links -->
+        <li><a href="#">GroupMe</a></li>
+        <li><a href="#">Mailing list</a></li>
+        <li><a href="#">GT Engage</a></li>
+        <li><a href="mailto:you@gatech.edu">Email</a></li>
+      </ul>
+      <small>&copy; <span class="year">2026</span> MACS@GT</small>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script type="module" src="js/dev-feedback.js"></script>
+</body>
+</html>
