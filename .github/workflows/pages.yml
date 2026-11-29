@@ -1,0 +1,38 @@
+# Publishes the static site in "MACS website/" to GitHub Pages on every push to main.
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["MACS website/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage site (drop source-only files)
+        run: |
+          mkdir _site
+          cp -R "MACS website/." _site/
+          rm -f _site/assets/hero.png _site/assets/trackmania.jpeg _site/assets/series.svg _site/assets/series-track.svg _site/*.mp4
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
