@@ -17,22 +17,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Two jobs, as in GitHub's own Pages template: the deploy job starts only after the
+  # artifact is registered (one job deploying straight after upload can race it).
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - name: Stage site (drop source-only files)
         run: |
           mkdir _site
           cp -R "MACS website/." _site/
-          rm -f _site/assets/hero.png _site/assets/trackmania.jpeg _site/assets/series.svg _site/assets/series-track.svg _site/*.mp4
+          rm -f _site/assets/hero.png _site/assets/trackmania.jpeg _site/assets/techTowerDark.png _site/assets/series.svg _site/assets/series-track.svg _site/*.mp4
           touch _site/.nojekyll
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
