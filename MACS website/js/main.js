@@ -44,13 +44,13 @@ if (themeBtn) {
 document.querySelectorAll(".year").forEach((el) => { el.textContent = new Date().getFullYear(); });
 
 // 5. Scroll reveal: once, the first time an element enters view.
-//    Siblings stagger 100ms apart. html.js is set in <head>, so no-JS shows everything.
+//    Siblings stagger 60ms apart (at most six). html.js is set in <head>, so no-JS shows everything.
 const reveals = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window && reveals.length) {
   const groups = new Map();
   reveals.forEach((el) => {
     const i = groups.get(el.parentElement) || 0;
-    el.style.setProperty("--d", `${i * 100}ms`);
+    el.style.setProperty("--d", `${Math.min(i, 5) * 60}ms`);
     groups.set(el.parentElement, i + 1);
   });
   const io = new IntersectionObserver((entries) => {

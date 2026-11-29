@@ -36,11 +36,12 @@
   --max: 1120px;
   --gutter: clamp(1rem, 4vw, 2rem);
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);   /* one curve for everything */
 
-  --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
-          "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-pixel: "Silkscreen", ui-monospace, monospace;
+  /* Awesome Serif (Nicky Laatz) is the intended face. Instrument Serif is the free stand-in.
+     To switch: add the licensed files to assets/fonts/, uncomment the @font-face block below,
+     and put "Awesome Serif" first in this stack. */
+  --font: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   color-scheme: light;
 }
@@ -92,6 +93,11 @@
   }
 }
 
+/*
+@font-face { font-family: "Awesome Serif"; src: url("../assets/fonts/AwesomeSerif-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Awesome Serif"; src: url("../assets/fonts/AwesomeSerif-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+*/
+
 /* Theme switch: no transitions while colors swap (main.js toggles this class) */
 .theme-switching, .theme-switching * { transition: none !important; }
 
@@ -105,7 +111,10 @@ body {
   font-family: var(--font);
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.6;
+  font-size: 1.25rem;           /* 20px: the condensed serif reads small, so body sits two steps up */
+  line-height: 1.45;
+  font-weight: 400;
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -113,17 +122,18 @@ body {
 img, svg { max-width: 100%; display: block; }
 a { color: inherit; }
 
-h1, h2, h3 { color: var(--ink); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 0.5em; font-weight: 600; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 6vw, 4.4rem); }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
-h3 { font-size: 1.12rem; letter-spacing: -0.015em; margin-bottom: 0.3em; }
+h1, h2, h3 { color: var(--ink); line-height: 1.04; letter-spacing: -0.01em; margin: 0 0 0.4em; font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(3.25rem, 8vw, 6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.25rem, 4.4vw, 3.25rem); }
+h3 { font-size: 1.5rem; letter-spacing: 0; line-height: 1.15; margin-bottom: 0.25em; }
 p  { margin: 0 0 1em; color: var(--ink-soft); text-wrap: pretty; }
+/* Signature: one italic word per heading, as in the type specimen */
+em { font-style: italic; }
 
 :focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; border-radius: 6px; }
 
 .container { width: min(var(--max), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pixel { font-family: var(--font-pixel); font-weight: 400; letter-spacing: 0.02em; }
 
 /* ---------- 3. Liquid glass ----------
    .lg          clear lens (buttons, pills): light blur, the background reads through
@@ -208,12 +218,12 @@ p  { margin: 0 0 1em; color: var(--ink-soft); text-wrap: pretty; }
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a {
   display: inline-block; text-decoration: none; color: var(--ink-soft);
-  font-size: 0.95rem; font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px;
+  font-size: 1.125rem; font-weight: 400; padding: 8px 12px; border-radius: 999px;
   transition-property: color; transition-duration: 150ms; transition-timing-function: ease;
 }
-.nav-links a.active, .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.nav-links a.active, .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 400; }
 @media (hover: hover) { .nav-links a:hover { color: var(--ink); } }
-.nav-links .btn { margin-left: 0.35rem; padding: 0.45rem 1rem; font-size: 0.95rem; }
+.nav-links .btn { margin-left: 8px; padding: 8px 20px; font-size: 1.125rem; }
 
 .icon-btn {
   display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
@@ -246,10 +256,10 @@ p  { margin: 0 0 1em; color: var(--ink-soft); text-wrap: pretty; }
 /* ---------- 6. Buttons: liquid glass pills ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-  font: inherit; font-weight: 600; font-size: 0.98rem; line-height: 1.2; text-decoration: none;
-  color: var(--ink); padding: 0.8rem 1.45rem; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 400; font-size: 1.25rem; line-height: 1; text-decoration: none;
+  color: var(--ink); padding: 14px 24px; border-radius: 999px; cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition-property: background-color, scale; transition-duration: 150ms; transition-timing-function: ease-out;
+  transition-property: background-color, scale; transition-duration: 160ms; transition-timing-function: var(--ease-out);
 }
 .btn-primary { background: var(--lg-tint-yellow); color: var(--yellow-ink); }
 :root[data-theme="dark"] .btn-primary { color: #FFF6DA; }
@@ -261,45 +271,46 @@ p  { margin: 0 0 1em; color: var(--ink-soft); text-wrap: pretty; }
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):active { scale: 0.96; }
 }
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .link {
-  color: var(--blue-deep); font-weight: 600; text-decoration: underline;
+  color: var(--blue-deep); font-weight: 400; text-decoration: underline;
   text-decoration-color: transparent; text-underline-offset: 3px;
   transition-property: text-decoration-color; transition-duration: 150ms; transition-timing-function: ease;
 }
 @media (hover: hover) { .link:hover { text-decoration-color: currentColor; } }
 
 /* ---------- 7. Panels (one frosted glass panel per section) ---------- */
-.panel { padding: clamp(1.6rem, 4vw, 2.75rem); }
-.panel > h2 { margin-bottom: 0.8rem; }
-.panel + .panel { margin-top: clamp(1.25rem, 3vw, 2rem); }
-.panel-lead { font-size: clamp(1.08rem, 1.6vw, 1.28rem); line-height: 1.6; color: var(--ink); max-width: 44rem; margin: 0; }
-.panel .btn-row { margin-top: 1.5rem; }
+.panel { padding: 40px; }
+@media (max-width: 560px) { .panel { padding: 24px; } }
+.panel > h2 { margin-bottom: 16px; }
+.panel + .panel { margin-top: 24px; }
+.panel-lead { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.35; color: var(--ink); max-width: 40rem; margin: 0; }
+.panel .btn-row { margin-top: 24px; }
 .narrow { max-width: 52rem; margin-inline: auto; }
 
 /* Items laid out inside a panel, separated by space instead of separate cards */
-.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; margin-top: 0.4rem; }
-.item { padding: 1.1rem 1.4rem 0.4rem 0; }
+.items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 32px; margin-top: 8px; }
+.item { padding: 0; }
 .item p { margin: 0; }
-.item .link { display: inline-block; margin-top: 0.6rem; }
-.item .pixel { display: block; font-size: 0.78rem; color: var(--ink-pale); margin-bottom: 0.6rem; }
+.item .link { display: inline-block; margin-top: 8px; }
+.item .num { display: block; font-style: italic; font-size: 1.25rem; color: var(--ink-pale); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
 
 /* Rows (past events, sessions) */
 .rows { list-style: none; margin: 0.4rem 0 0; padding: 0; }
-.row { display: grid; grid-template-columns: 3rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1.1rem 0; }
+.row { display: grid; grid-template-columns: 48px 1fr auto; align-items: baseline; gap: 16px; padding: 20px 0; }
 .row + .row { border-top: 1px solid var(--line); }
-.row-num { font-family: var(--font-pixel); font-size: 0.8rem; color: var(--ink-pale); }
-.row-title { font-weight: 600; color: var(--ink); }
-.row-sub { display: block; font-weight: 400; color: var(--ink-soft); font-size: 0.95rem; margin-top: 0.15rem; }
-.row-links { display: flex; gap: 1rem; font-size: 0.95rem; }
-@media (max-width: 560px) { .row { grid-template-columns: 2.2rem 1fr; } .row-links { grid-column: 2; } }
+.row-num { font-style: italic; font-size: 1.25rem; color: var(--ink-pale); font-variant-numeric: tabular-nums; }
+.row-title { font-size: 1.5rem; line-height: 1.15; color: var(--ink); }
+.row-sub { display: block; color: var(--ink-soft); font-size: 1.25rem; line-height: 1.4; margin-top: 4px; }
+.row-links { display: flex; gap: 16px; font-size: 1.125rem; }
+@media (max-width: 560px) { .row { grid-template-columns: 36px 1fr; } .row-links { grid-column: 2; } }
 
 /* FAQ inside a panel */
 .faq { margin-top: 0.4rem; }
 .faq details + details { border-top: 1px solid var(--line); }
 .faq summary {
-  list-style: none; cursor: pointer; padding: 1.05rem 0; font-weight: 600; color: var(--ink);
+  list-style: none; cursor: pointer; padding: 16px 0; font-size: 1.375rem; line-height: 1.2; color: var(--ink);
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
 }
 .faq summary::-webkit-details-marker { display: none; }
@@ -308,28 +319,27 @@ p  { margin: 0 0 1em; color: var(--ink-soft); text-wrap: pretty; }
   transition-property: rotate; transition-duration: 150ms; transition-timing-function: ease-out;
 }
 .faq details[open] summary::after { rotate: 45deg; }
-.faq details p { margin: -0.3rem 0 1.1rem; max-width: 40rem; }
+.faq details p { margin: -4px 0 16px; max-width: 40rem; }
 
 /* People */
-.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem 1rem; margin-top: 1.2rem; }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 32px 16px; margin-top: 24px; }
 .person { text-align: center; }
 .avatar {
-  width: 76px; height: 76px; border-radius: 999px; margin: 0 auto 0.85rem;
-  display: grid; place-items: center; font-weight: 600; font-size: 1.15rem; color: #1E2A44;
-  background: radial-gradient(120% 120% at 30% 20%, rgba(255,255,255,0.75), rgba(255,255,255,0) 55%),
-              linear-gradient(135deg, color-mix(in srgb, var(--blue) 80%, transparent), color-mix(in srgb, var(--yellow) 80%, transparent));
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 6px 16px -8px rgba(20,30,50,0.35);
+  width: 72px; height: 72px; border-radius: 999px; margin: 0 auto 12px;
+  display: grid; place-items: center; font-size: 1.75rem; font-style: italic; color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(20, 30, 50, 0.06);
 }
 img.avatar { object-fit: cover; }
-.person h3 { margin-bottom: 0.1rem; font-size: 1.02rem; }
-.person .role { font-size: 0.9rem; color: var(--ink-pale); margin: 0; }
+.person h3 { margin-bottom: 0; font-size: 1.375rem; }
+.person .role { font-size: 1.25rem; font-style: italic; color: var(--ink-pale); margin: 0; }
 
 /* Series feature: image + text inside one glass panel (inner radius = outer - 12px inset) */
-.feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.25rem, 3vw, 2.25rem); align-items: center; padding: 12px; }
+.feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; padding: 12px; }
 .feature-art { border-radius: calc(var(--r-panel) - 12px); overflow: hidden; aspect-ratio: 3 / 2; }
-.feature-art img { width: 100%; height: 100%; object-fit: cover; }
+.feature-art img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; }
 .feature-body { padding: clamp(0.75rem, 2.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 1.75rem) clamp(0.75rem, 2.5vw, 1.75rem) 0; }
-.feature-body h2 { margin-bottom: 0.6rem; }
+.feature-body h2 { margin-bottom: 12px; }
 @media (max-width: 820px) {
   .feature { grid-template-columns: 1fr; }
   .feature-body { padding: 0.5rem 0.9rem 1rem; }
@@ -339,13 +349,13 @@ img.avatar { object-fit: cover; }
 .calendar-frame { padding: 12px; }
 .calendar-frame iframe { display: block; width: 100%; height: 620px; border: 0; border-radius: calc(var(--r-panel) - 12px); background: #fff; }
 .calendar-placeholder { min-height: 320px; display: grid; place-items: center; text-align: center; padding: 2rem; }
-.calendar-placeholder p { margin: 0; color: var(--ink); font-weight: 500; }
+.calendar-placeholder p { margin: 0; color: var(--ink-soft); font-size: 1.5rem; font-style: italic; }
 
 /* ---------- 8. Sections ---------- */
 .section { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .page-head { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(0.5rem, 2vw, 1rem); }
 .page-head h1 { margin: 0; }
-.page-head p { max-width: 38rem; margin-top: 1rem; font-size: 1.1rem; }
+.page-head p { max-width: 36rem; margin-top: 16px; font-size: 1.375rem; line-height: 1.35; }
 
 /* ---------- 9. Hero ---------- */
 .hero { position: relative; padding: 0.5rem 0 clamp(1rem, 3vw, 2rem); }
@@ -367,9 +377,9 @@ img.avatar { object-fit: cover; }
   padding: clamp(2.5rem, 4.2vw, 4rem) 1.25rem 0; text-align: center;
 }
 /* The painting is always light, so the hero keeps light-theme ink in both themes */
-.hero h1 { color: #1E2A44; margin: 0 0 1.3rem; font-size: clamp(2.3rem, 5.4vw, 4.3rem); letter-spacing: -0.035em; line-height: 1.02; }
+.hero h1 { color: #1E2A44; margin: 0 0 24px; font-size: clamp(3.25rem, 7vw, 6rem); letter-spacing: -0.02em; line-height: 0.98; }
 .hero h1 .l1, .hero h1 .l2 { display: block; }
-.hero h1 .l2 { color: #5C6985; font-weight: 500; }
+.hero h1 .l2 { color: #4F5C78; font-style: italic; letter-spacing: -0.01em; }
 .hero .btn { color: #3A3117; }
 
 @media (max-width: 720px) {
@@ -378,7 +388,7 @@ img.avatar { object-fit: cover; }
   .hero-art { position: relative; inset: auto; aspect-ratio: 1 / 1; }
   .hero-art img { object-position: 50% 50%; }
   .hero-copy { position: static; padding: 1.75rem 0 1.5rem; }
-  .hero h1 { color: var(--ink); font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .hero h1 { color: var(--ink); font-size: clamp(2.5rem, 11vw, 3.5rem); }
   .hero h1 .l2 { color: var(--ink-pale); }
   .hero .btn { color: var(--yellow-ink); }
 }
@@ -400,23 +410,23 @@ img.avatar { object-fit: cover; }
 .hero-art { animation: fade-in 600ms var(--ease-out) backwards; }
 
 /* ---------- 10. Footer ---------- */
-.footer { padding: 2.5rem 0 2rem; border-top: 1px solid var(--line); font-size: 0.93rem; }
+.footer { padding: 40px 0 32px; border-top: 1px solid var(--line); font-size: 1.125rem; }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; }
 .footer-logo { height: 30px; width: auto; }
-.footer ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+.footer ul { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
 .footer a { text-decoration: none; color: var(--ink-soft); transition-property: color; transition-duration: 150ms; transition-timing-function: ease; }
 @media (hover: hover) { .footer a:hover { color: var(--ink); } }
-.footer small { color: var(--ink-pale); font-size: 0.85rem; }
+.footer small { color: var(--ink-pale); font-size: 1rem; }
 
-/* ---------- 11. Scroll reveal: 12px rise + 4px blur over 300ms, 100ms stagger ----------
+/* ---------- 11. Scroll reveal: 8px rise over 400ms, 60ms stagger ----------
    html.js is set in <head>, so content stays visible without JS. */
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
-    opacity: 0; translate: 0 12px; filter: blur(4px);
-    transition-property: opacity, translate, filter; transition-duration: 300ms; transition-timing-function: ease-out;
+    opacity: 0; translate: 0 8px;
+    transition-property: opacity, translate; transition-duration: 400ms; transition-timing-function: var(--ease-out);
     transition-delay: var(--d, 0ms);
   }
-  .js .reveal.in { opacity: 1; translate: 0 0; filter: none; }
+  .js .reveal.in { opacity: 1; translate: 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .reveal { opacity: 0; transition-property: opacity; transition-duration: 200ms; transition-timing-function: ease; }
