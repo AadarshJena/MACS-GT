@@ -20,7 +20,8 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
   <!-- Hero painting (source: assets/hero.png; AVIF/WebP/JPEG exports at 960 and 1672px) -->
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w" imagesizes="(max-width: 720px) 178vw, min(1320px, 92vw)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w" imagesizes="(max-width: 720px) 178vw, min(1320px, 92vw)" fetchpriority="high" media="(prefers-color-scheme: light)">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero-dark-960.avif 960w, assets/hero-dark-1672.avif 1672w" imagesizes="(max-width: 720px) 178vw, min(1320px, 92vw)" fetchpriority="high" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 
@@ -55,10 +56,16 @@
     <section class="hero">
       <div class="hero-frame">
         <div class="hero-art">
-          <picture>
+          <picture class="hero-img-light">
             <source type="image/avif" srcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)">
             <source type="image/webp" srcset="assets/hero-960.webp 960w, assets/hero-1672.webp 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)">
             <img src="assets/hero-1672.jpg" srcset="assets/hero-960.jpg 960w, assets/hero-1672.jpg 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)" alt="Painted view of Georgia Tech's Tech Tower with the Atlanta skyline in morning haze" width="1672" height="941" fetchpriority="high" decoding="async">
+          </picture>
+          <!-- Night painting (source: assets/techTowerDark.png), faded in by the dark theme -->
+          <picture class="hero-img-dark">
+            <source type="image/avif" srcset="assets/hero-dark-960.avif 960w, assets/hero-dark-1672.avif 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)">
+            <source type="image/webp" srcset="assets/hero-dark-960.webp 960w, assets/hero-dark-1672.webp 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)">
+            <img src="assets/hero-dark-1672.jpg" srcset="assets/hero-dark-960.jpg 960w, assets/hero-dark-1672.jpg 1672w" sizes="(max-width: 720px) 178vw, min(1320px, 92vw)" alt="" width="1672" height="941" decoding="async">
           </picture>
         </div>
         <div class="hero-copy">

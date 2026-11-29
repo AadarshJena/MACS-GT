@@ -31,6 +31,11 @@
 
   /* Scenery behind content */
   --scene-veil: rgba(245, 241, 232, 0.30);
+  --veil-day:   rgba(245, 241, 232, 0.30);   /* each painting carries its own veil, so both can cross-fade */
+  --veil-night: rgba(19, 27, 46, 0.62);
+  --hero-ink:   #1E2A44;
+  --hero-ink-2: #4F5C78;
+  --theme-fade: 700ms;                       /* light <-> dark picture cross-fade */
 
   --r-panel: 32px;
   --max: 1120px;
@@ -66,6 +71,8 @@
   --lg-glow:        rgba(255, 255, 255, 0.14);
   --lg-drop:        0 1px 1px rgba(0, 0, 0, 0.2), 0 10px 28px -8px rgba(0, 0, 0, 0.5), 0 26px 60px -24px rgba(0, 0, 0, 0.55);
   --scene-veil: rgba(19, 27, 46, 0.62);
+  --hero-ink: #EEF1F7;
+  --hero-ink-2: #C3CBDB;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -89,6 +96,8 @@
     --lg-glow:        rgba(255, 255, 255, 0.14);
     --lg-drop:        0 1px 1px rgba(0, 0, 0, 0.2), 0 10px 28px -8px rgba(0, 0, 0, 0.5), 0 26px 60px -24px rgba(0, 0, 0, 0.55);
     --scene-veil: rgba(19, 27, 46, 0.62);
+    --hero-ink: #EEF1F7;
+    --hero-ink-2: #C3CBDB;
     color-scheme: dark;
   }
 }
@@ -189,16 +198,24 @@ em { font-style: italic; }
     linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
           mask-composite: intersect;
 }
+/* Two stacked paintings, each under its own veil: day below, night above. The theme fades the night layer. */
+.scenery::before, .scenery::after {
+  background-size: 100% 100%, cover;
+  background-position: 0 0, 50% 78%;
+  background-repeat: no-repeat;
+}
 .scenery::before {
   z-index: -2;
-  background-image: url("../assets/hero-1672.jpg");
-  background-image: image-set(url("../assets/hero-1672.avif") type("image/avif"), url("../assets/hero-1672.webp") type("image/webp"), url("../assets/hero-1672.jpg") type("image/jpeg"));
-  background-size: cover;
-  background-position: 50% 78%;
+  background-image: linear-gradient(var(--veil-day), var(--veil-day)), url("../assets/hero-1672.jpg");
+  background-image: linear-gradient(var(--veil-day), var(--veil-day)), image-set(url("../assets/hero-1672.avif") type("image/avif"), url("../assets/hero-1672.webp") type("image/webp"), url("../assets/hero-1672.jpg") type("image/jpeg"));
 }
-.scenery::after { z-index: -1; background: var(--scene-veil); }
+.scenery::after {
+  z-index: -1; opacity: 0;
+  background-image: linear-gradient(var(--veil-night), var(--veil-night)), url("../assets/hero-dark-1672.jpg");
+  background-image: linear-gradient(var(--veil-night), var(--veil-night)), image-set(url("../assets/hero-dark-1672.avif") type("image/avif"), url("../assets/hero-dark-1672.webp") type("image/webp"), url("../assets/hero-dark-1672.jpg") type("image/jpeg"));
+}
 /* Home: zoomed into the left of the painting (trees, blossoms, low skyline) so the tower stays out of frame */
-.scenery-trees::before { background-size: auto 250%; background-position: 0% 100%; filter: blur(1.5px); }
+.scenery-trees::before, .scenery-trees::after { background-size: 100% 100%, auto 250%; background-position: 0 0, 0% 100%; filter: blur(1.5px); }
 .hero + .scenery { margin-top: -3.5rem; }
 
 /* ---------- 5. Nav ---------- */
@@ -369,17 +386,19 @@ img.avatar { object-fit: cover; }
   -webkit-mask: url("../assets/hero-mask.png") center / 100% 100% no-repeat;
           mask: url("../assets/hero-mask.png") center / 100% 100% no-repeat;
 }
+.hero-art picture { position: absolute; inset: 0; }
 .hero-art picture, .hero-art img { width: 100%; height: 100%; }
+.hero-img-dark { opacity: 0; }
 .hero-art img { object-fit: cover; object-position: 50% 60%; }
 .hero-copy {
   position: absolute; inset: 0; z-index: 1;
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   padding: clamp(2.5rem, 4.2vw, 4rem) 1.25rem 0; text-align: center;
 }
-/* The painting is always light, so the hero keeps light-theme ink in both themes */
-.hero h1 { color: #1E2A44; margin: 0 0 24px; font-size: clamp(3.25rem, 7vw, 6rem); letter-spacing: -0.02em; line-height: 0.98; }
+/* Day painting takes navy ink, night painting takes light ink; both fade with the pictures */
+.hero h1 { color: var(--hero-ink); margin: 0 0 24px; font-size: clamp(3.25rem, 7vw, 6rem); letter-spacing: -0.02em; line-height: 0.98; }
 .hero h1 .l1, .hero h1 .l2 { display: block; }
-.hero h1 .l2 { color: #4F5C78; font-style: italic; letter-spacing: -0.01em; }
+.hero h1 .l2 { color: var(--hero-ink-2); font-style: italic; letter-spacing: -0.01em; }
 .hero .btn { color: #3A3117; }
 
 @media (max-width: 720px) {
@@ -438,7 +457,7 @@ img.avatar { object-fit: cover; }
   .lg, .btn { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .btn-primary { background: var(--yellow); }
   .lg-frost { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .scenery::after { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+  :root { --veil-day: rgba(245, 241, 232, 0.8); --veil-night: rgba(19, 27, 46, 0.8); }
 }
 
 /* ---------- 13. Hero stays as designed: solid butter-yellow button, no glass ---------- */
@@ -449,3 +468,21 @@ img.avatar { object-fit: cover; }
 }
 .hero .btn::after { content: none; }
 @media (hover: hover) { .hero .btn:hover { background: #E2C873; } }
+
+/* ---------- 14. Light <-> dark picture cross-fade ----------
+   Night layers fade in over the day ones. Theme switches suppress all other transitions
+   (.theme-switching), so these opt back in with higher specificity. Opacity only: fine under reduced motion. */
+:root[data-theme="dark"] .hero-img-dark, :root[data-theme="dark"] .scenery::after { opacity: 1; }
+:root[data-theme="dark"] .scenery::before { opacity: 0; }   /* both backdrop layers are feathered, so day must fade out or it rims the night one */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-img-dark, :root:not([data-theme="light"]) .scenery::after { opacity: 1; }
+  :root:not([data-theme="light"]) .scenery::before { opacity: 0; }
+}
+:root .hero-img-dark, :root .scenery::before, :root .scenery::after,
+:root.theme-switching .hero-img-dark, :root.theme-switching .scenery::before, :root.theme-switching .scenery::after {
+  transition: opacity var(--theme-fade) ease !important;
+}
+:root .hero h1 .l1, :root .hero h1 .l2,
+:root.theme-switching .hero h1 .l1, :root.theme-switching .hero h1 .l2 {
+  transition: color var(--theme-fade) ease !important;
+}
