@@ -67,9 +67,26 @@ const syncThemeUI = () => {
 };
 syncThemeUI();
 prefersDark.addEventListener("change", syncThemeUI);
+// Home only: the hidden theme's painting is lazy, so it isn't downloaded until it might be needed.
+// Hovering, focusing or pressing the toggle starts it; a switch waits up to 400ms for it, so the
+// reveal doesn't uncover an empty sky (on a slow line the painting fades in after that instead).
+const sceneImgs = (theme) => [...document.querySelectorAll(`.scene-${theme === "dark" ? "night" : "day"} img`)];
+const warmScene = (theme) => sceneImgs(theme).forEach((img) => { img.loading = "eager"; });
+const sceneReady = (theme) => Promise.race([
+  Promise.all(sceneImgs(theme).map((img) => img.decode().catch(() => {}))),
+  new Promise((done) => setTimeout(done, 400)),
+]);
 if (themeBtn) {
-  themeBtn.addEventListener("click", () => {
+  const warmOther = () => warmScene(activeTheme() === "dark" ? "light" : "dark");
+  ["pointerenter", "focus", "pointerdown"].forEach((type) => themeBtn.addEventListener(type, warmOther, { passive: true }));
+  let waiting = false;   // ignore repeat clicks while the painting arrives
+  themeBtn.addEventListener("click", async () => {
+    if (waiting) return;
     const next = activeTheme() === "dark" ? "light" : "dark";
+    warmScene(next);
+    waiting = true;
+    await sceneReady(next);
+    waiting = false;
     const apply = () => {
       root.classList.add("theme-switching");
       root.dataset.theme = next;

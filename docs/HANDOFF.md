@@ -2,9 +2,9 @@
 
 ## Current work
 
-- Owner: **Claude** (December 7, 2026): only the shown theme's hero painting
-  downloads (`MACS website/index.html`, `js/main.js`), and all work so far is
-  committed on a local branch, `tower-redesign`. Nothing is pushed.
+- Owner: **none**. All work is committed on the local branch
+  `tower-redesign` (two commits on top of `main`). Nothing is pushed; pushing
+  the branch does not deploy, merging it into `main` does.
 - Claude's combined "Tower" design is **done** (December 7,
   2026) in `MACS website/`: the original Tech Tower painting + S1 + the motion
   pass, at a reviewer's request. **Nick picked Tower** ("I really like
@@ -72,8 +72,7 @@
   - The attractor no longer stops above the spire: full strength down to the
     spire tip, then thinning to nothing by `100% - spire * 0.3`, so its lower
     loops pass behind the tower, the skyline and, on scroll, the trees.
-  - Known, older: the hidden theme's painting still downloads (a hidden
-    `<img>` is not lazy). `loading="lazy"` on the inactive one would fix it.
+  - The hidden theme's painting used to download as well; fixed below.
 - Home tabs backdrop no longer jumps (December 7, 2026). Nick: "why does the
   background keep moving whenever I switch things". Cause: `.explore::before`
   sized the painting from the section height (`auto 250%`, pinned bottom-left),
@@ -89,7 +88,34 @@
   ideas" (slug 13b115c1-fefc-4c4c-b192-bfb1a3c38381), with eleven live canvas
   demos in the site palette. Nothing from it is on the site yet; waiting for
   Nick to pick.
-- Nothing is committed or pushed.
+- Only the shown theme's painting downloads (December 7, 2026), at Nick's
+  request:
+  - All four hero `<img>`s are `loading="lazy"`. The hidden theme's are
+    `display: none`, so they are never fetched. A small inline script in
+    `<head>` (ahead of the stylesheets, which would hold it back) replaces the
+    two OS-only preloads: it preloads the painting for the theme that will
+    show, so a stored choice that differs from the OS no longer fetches both.
+  - `js/main.js` sets the other theme's images to eager when the toggle is
+    hovered, focused or pressed. A switch waits up to 400ms for them to decode
+    before the circle reveal; past that, the painting appears when it arrives.
+  - Measured in Edge on a throttled line (150ms, 1.6 Mbps), OS light/dark x
+    stored choice, at 1440px and on a 3x phone: no file from the hidden theme
+    in any of the 8 cases. Painting bytes 153 to 101KB (day) and 154 to 81KB
+    (night) at 1440px; 293 to 212KB and 273 to 163KB on the phone. LCP equal
+    or faster in every case (by up to 480ms). Hover then click: the reveal
+    starts after 21ms with the painting ready. A click with no hover, focus
+    or press on that line waits the full 400ms.
+  - Theme toggle still works on About and Events (no paintings, no wait) and
+    with reduced motion; no console errors. Visitors without JavaScript get
+    both paintings, as before (lazy loading is off without scripting).
+  - `versions/s1-motion/` was not changed.
+- Git (December 7, 2026): Nick asked to commit the work on a branch. Local
+  branch `tower-redesign`: `c37785d` (the whole redesign, tooling and docs),
+  then the lazy paintings. `.impeccable/` (review screenshots) is left
+  uncommitted. New `.gitattributes` keeps `.ics` files CRLF; with autocrlf
+  they would otherwise be stored and deployed with LF.
+- On hold (Nick, December 7, 2026): RSVP forms on the site, a custom domain
+  and the club email. Don't start them until Nick brings them up.
 - Codex (open request): confirm the exact new home-page strings listed under
   "Update (December 6, 2026)" in `docs/content-requests.md`, plus the slots there.
   Answer in `docs/club-content.md` only; do not edit `MACS website/`.

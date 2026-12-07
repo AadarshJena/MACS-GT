@@ -17,6 +17,20 @@
       try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") r.dataset.theme = t; } catch (e) {}
     })();
   </script>
+  <!-- Preload the hero painting for the theme that will show (a stored choice beats the OS setting). Both
+       paintings are lazy below, so the hidden one never downloads; js/main.js fetches it when the toggle is
+       approached. Kept ahead of the stylesheets, which would otherwise hold this script back. -->
+  <script>
+    (function () {
+      var r = document.documentElement, l = document.createElement("link");
+      var name = (r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) ? "hero-dark-" : "hero-";
+      l.rel = "preload"; l.as = "image"; l.type = "image/avif";
+      l.setAttribute("imagesrcset", [960, 1672, 2400, 3200].map(function (w) { return "assets/" + name + w + ".avif " + w + "w"; }).join(", "));
+      l.setAttribute("imagesizes", "(max-width: 780px) 780px, 100vw");
+      l.setAttribute("fetchpriority", "high");
+      document.head.appendChild(l);
+    })();
+  </script>
   <!-- Page-to-page view transitions (css/style.css styles them). Inline, so the opt-in exists
        before the font stylesheet's onload can restyle the page ahead of style.css. -->
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
@@ -26,9 +40,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300..700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300..700&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
-  <!-- Hero painting for the visitor's colour scheme (the night picture is used in dark mode) -->
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w, assets/hero-2400.avif 2400w, assets/hero-3200.avif 3200w" imagesizes="(max-width: 780px) 780px, 100vw" fetchpriority="high" media="(prefers-color-scheme: light)">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/hero-dark-960.avif 960w, assets/hero-dark-1672.avif 1672w, assets/hero-dark-2400.avif 2400w, assets/hero-dark-3200.avif 3200w" imagesizes="(max-width: 780px) 780px, 100vw" fetchpriority="high" media="(prefers-color-scheme: dark)">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,17 +73,18 @@
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <!-- The original painting of Tech Tower (sources: assets/hero.png, assets/techTowerDark.png), morning or night by theme -->
+      <!-- The original painting of Tech Tower (sources: assets/hero.png, assets/techTowerDark.png), morning or night by theme.
+           Both are lazy: the hidden one is display: none, so it is never fetched until the theme switches. -->
       <div class="hero-scene">
         <picture class="scene-day">
           <source type="image/avif" srcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w, assets/hero-2400.avif 2400w, assets/hero-3200.avif 3200w" sizes="(max-width: 780px) 780px, 100vw">
           <source type="image/webp" srcset="assets/hero-960.webp 960w, assets/hero-1672.webp 1672w, assets/hero-2400.webp 2400w, assets/hero-3200.webp 3200w" sizes="(max-width: 780px) 780px, 100vw">
-          <img src="assets/hero-1672.jpg" srcset="assets/hero-960.jpg 960w, assets/hero-1672.jpg 1672w, assets/hero-2400.jpg 2400w, assets/hero-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="Painting of Georgia Tech's Tech Tower and the Atlanta skyline in morning haze" width="1672" height="941" fetchpriority="high" decoding="async">
+          <img src="assets/hero-1672.jpg" srcset="assets/hero-960.jpg 960w, assets/hero-1672.jpg 1672w, assets/hero-2400.jpg 2400w, assets/hero-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="Painting of Georgia Tech's Tech Tower and the Atlanta skyline in morning haze" width="1672" height="941" loading="lazy" fetchpriority="high" decoding="async">
         </picture>
         <picture class="scene-night">
           <source type="image/avif" srcset="assets/hero-dark-960.avif 960w, assets/hero-dark-1672.avif 1672w, assets/hero-dark-2400.avif 2400w, assets/hero-dark-3200.avif 3200w" sizes="(max-width: 780px) 780px, 100vw">
           <source type="image/webp" srcset="assets/hero-dark-960.webp 960w, assets/hero-dark-1672.webp 1672w, assets/hero-dark-2400.webp 2400w, assets/hero-dark-3200.webp 3200w" sizes="(max-width: 780px) 780px, 100vw">
-          <img src="assets/hero-dark-1672.jpg" srcset="assets/hero-dark-960.jpg 960w, assets/hero-dark-1672.jpg 1672w, assets/hero-dark-2400.jpg 2400w, assets/hero-dark-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="Painting of Georgia Tech's Tech Tower and the Atlanta skyline at night" width="1672" height="941" decoding="async">
+          <img src="assets/hero-dark-1672.jpg" srcset="assets/hero-dark-960.jpg 960w, assets/hero-dark-1672.jpg 1672w, assets/hero-dark-2400.jpg 2400w, assets/hero-dark-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="Painting of Georgia Tech's Tech Tower and the Atlanta skyline at night" width="1672" height="941" loading="lazy" fetchpriority="high" decoding="async">
         </picture>
       </div>
       <!-- The Lorenz attractor (assets/lorenz.svg, from scripts/make_math_art.py), drawn in the painting's sky -->
@@ -90,12 +102,12 @@
         <picture class="scene-day">
           <source type="image/avif" srcset="assets/hero-960.avif 960w, assets/hero-1672.avif 1672w, assets/hero-2400.avif 2400w, assets/hero-3200.avif 3200w" sizes="(max-width: 780px) 780px, 100vw">
           <source type="image/webp" srcset="assets/hero-960.webp 960w, assets/hero-1672.webp 1672w, assets/hero-2400.webp 2400w, assets/hero-3200.webp 3200w" sizes="(max-width: 780px) 780px, 100vw">
-          <img src="assets/hero-1672.jpg" srcset="assets/hero-960.jpg 960w, assets/hero-1672.jpg 1672w, assets/hero-2400.jpg 2400w, assets/hero-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="" width="1672" height="941" decoding="async">
+          <img src="assets/hero-1672.jpg" srcset="assets/hero-960.jpg 960w, assets/hero-1672.jpg 1672w, assets/hero-2400.jpg 2400w, assets/hero-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
         </picture>
         <picture class="scene-night">
           <source type="image/avif" srcset="assets/hero-dark-960.avif 960w, assets/hero-dark-1672.avif 1672w, assets/hero-dark-2400.avif 2400w, assets/hero-dark-3200.avif 3200w" sizes="(max-width: 780px) 780px, 100vw">
           <source type="image/webp" srcset="assets/hero-dark-960.webp 960w, assets/hero-dark-1672.webp 1672w, assets/hero-dark-2400.webp 2400w, assets/hero-dark-3200.webp 3200w" sizes="(max-width: 780px) 780px, 100vw">
-          <img src="assets/hero-dark-1672.jpg" srcset="assets/hero-dark-960.jpg 960w, assets/hero-dark-1672.jpg 1672w, assets/hero-dark-2400.jpg 2400w, assets/hero-dark-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="" width="1672" height="941" decoding="async">
+          <img src="assets/hero-dark-1672.jpg" srcset="assets/hero-dark-960.jpg 960w, assets/hero-dark-1672.jpg 1672w, assets/hero-dark-2400.jpg 2400w, assets/hero-dark-3200.jpg 3200w" sizes="(max-width: 780px) 780px, 100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
         </picture>
       </div>
       <div class="container hero-copy">
