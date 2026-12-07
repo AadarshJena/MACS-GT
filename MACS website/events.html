@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Events | MACS@GT</title>
   <meta name="description" content="MACS@GT events calendar and past events.">
-  <link rel="icon" href="assets/logo.png">
+  <link rel="icon" href="assets/logo-light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/logo.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#071530" media="(prefers-color-scheme: dark)">
   <!-- Theme before first paint (no flash); html.js enables scroll reveals -->
   <script>
     (function () {
@@ -13,35 +17,40 @@
       try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") r.dataset.theme = t; } catch (e) {}
     })();
   </script>
+  <!-- Page-to-page view transitions (css/style.css styles them). Inline, so the opt-in exists
+       before the font stylesheet's onload can restyle the page ahead of style.css. -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300..700&display=swap"></noscript>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/calendar.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Header: identical on every page ===== -->
   <nav class="nav" aria-label="Main">
     <div class="container nav-inner">
       <a class="nav-logo" href="index.html" aria-label="MACS@GT home">
-        <img class="logo-light" src="assets/logo-light.png" alt="macs@GT" width="62" height="45">
-        <img class="logo-dark" src="assets/logo.png" alt="macs@GT" width="62" height="45">
+        <img class="logo-light" src="assets/logo-light.png" alt="" width="62" height="45">
+        <img class="logo-dark" src="assets/logo.png" alt="" width="62" height="45">
       </a>
       <div class="nav-right">
-        <ul class="nav-links">
+        <ul class="nav-links" id="nav-links">
           <li><a href="index.html">Home</a></li>
-        <li><a href="events.html">Events</a></li>
+          <li><a href="events.html">Events</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="resources.html">Resources</a></li>
           <li><a href="join.html" class="btn btn-primary">Join</a></li>
         </ul>
-        <button class="icon-btn lg theme-toggle" type="button" aria-label="Toggle dark mode">
+        <button class="icon-btn lg theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         </button>
-        <button class="icon-btn lg nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <button class="icon-btn lg nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -49,29 +58,67 @@
   </nav>
   <!-- ===== End header ===== -->
 
-  <main>
-    <section class="page-head"><div class="container"><h1>Events</h1></div></section>
+  <main id="main" tabindex="-1">
+    <section class="page-head"><div class="container"><h1><span class="rise">Events</span></h1></div></section>
 
     <div class="scenery">
       <div class="container">
-        <section class="lg-frost panel reveal" aria-label="Calendar">
-          <div class="calendar-frame">
-            <!--
-              HOW TO ADD THE CALENDAR:
-              1. Google Calendar > Settings > (your MACS calendar) > "Integrate calendar"
-              2. Copy the "Embed code" src URL
-              3. Paste it into the iframe below, uncomment it, and delete the placeholder div
-            -->
-            <!-- <iframe src="https://calendar.google.com/calendar/embed?src=YOUR_CALENDAR_ID&ctz=America%2FNew_York&mode=AGENDA" title="MACS events calendar"></iframe> -->
-
-            <div class="calendar-placeholder">
-              <p>Calendar coming soon</p>
+        <section class="lg-frost panel reveal event-calendar" aria-labelledby="calendar-title" id="calendar">
+          <h2 id="calendar-title">Trackmania <em>RL</em></h2>
+          <p class="calendar-intro">Four sessions, one reinforcement-learning project. Save the dates for spring 2027; times and locations are to be announced.</p>
+          <div class="calendar-layout">
+            <div class="calendar-month" hidden>
+              <div class="calendar-month-nav">
+                <button class="calendar-step" type="button" data-calendar-previous>Previous</button>
+                <h3 id="calendar-month-title" aria-live="polite" aria-atomic="true">January 2027</h3>
+                <button class="calendar-step" type="button" data-calendar-next>Next</button>
+              </div>
+              <table class="calendar-grid" aria-labelledby="calendar-month-title">
+                <thead><tr>
+                  <th scope="col" abbr="Sunday">Sun</th><th scope="col" abbr="Monday">Mon</th>
+                  <th scope="col" abbr="Tuesday">Tue</th><th scope="col" abbr="Wednesday">Wed</th>
+                  <th scope="col" abbr="Thursday">Thu</th><th scope="col" abbr="Friday">Fri</th>
+                  <th scope="col" abbr="Saturday">Sat</th>
+                </tr></thead>
+                <tbody></tbody>
+              </table>
+              <p class="calendar-key">Trackmania RL session</p>
+            </div>
+            <div class="calendar-agenda">
+              <h3>Series dates</h3>
+              <ol class="calendar-sessions">
+                <li class="calendar-session" id="trackmania-rl-1" tabindex="-1">
+                  <time datetime="2027-01-26"><span>Jan</span><strong>26</strong><span>Tue</span></time>
+                  <div><h4>Trackmania RL · Session 1</h4><p>Time &amp; location TBA</p>
+                    <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MACS%40GT%20Trackmania%20RL%20-%20Session%201&amp;dates=20270126%2F20270127&amp;details=Save%20the%20date.%20Time%20and%20location%20TBA.%20This%20is%20an%20all-day%20placeholder%2C%20not%20an%20all-day%20workshop.&amp;ctz=America%2FNew_York">Add to Google Calendar<span class="visually-hidden">: Session 1, January 26, 2027</span></a>
+                  </div>
+                </li>
+                <li class="calendar-session" id="trackmania-rl-2" tabindex="-1">
+                  <time datetime="2027-02-02"><span>Feb</span><strong>2</strong><span>Tue</span></time>
+                  <div><h4>Trackmania RL · Session 2</h4><p>Time &amp; location TBA</p>
+                    <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MACS%40GT%20Trackmania%20RL%20-%20Session%202&amp;dates=20270202%2F20270203&amp;details=Save%20the%20date.%20Time%20and%20location%20TBA.%20This%20is%20an%20all-day%20placeholder%2C%20not%20an%20all-day%20workshop.&amp;ctz=America%2FNew_York">Add to Google Calendar<span class="visually-hidden">: Session 2, February 2, 2027</span></a>
+                  </div>
+                </li>
+                <li class="calendar-session" id="trackmania-rl-3" tabindex="-1">
+                  <time datetime="2027-02-09"><span>Feb</span><strong>9</strong><span>Tue</span></time>
+                  <div><h4>Trackmania RL · Session 3</h4><p>Time &amp; location TBA</p>
+                    <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MACS%40GT%20Trackmania%20RL%20-%20Session%203&amp;dates=20270209%2F20270210&amp;details=Save%20the%20date.%20Time%20and%20location%20TBA.%20This%20is%20an%20all-day%20placeholder%2C%20not%20an%20all-day%20workshop.&amp;ctz=America%2FNew_York">Add to Google Calendar<span class="visually-hidden">: Session 3, February 9, 2027</span></a>
+                  </div>
+                </li>
+                <li class="calendar-session" id="trackmania-rl-4" tabindex="-1">
+                  <time datetime="2027-02-16"><span>Feb</span><strong>16</strong><span>Tue</span></time>
+                  <div><h4>Trackmania RL · Session 4</h4><p>Time &amp; location TBA</p>
+                    <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=MACS%40GT%20Trackmania%20RL%20-%20Session%204&amp;dates=20270216%2F20270217&amp;details=Save%20the%20date.%20Time%20and%20location%20TBA.%20This%20is%20an%20all-day%20placeholder%2C%20not%20an%20all-day%20workshop.&amp;ctz=America%2FNew_York">Add to Google Calendar<span class="visually-hidden">: Session 4, February 16, 2027</span></a>
+                  </div>
+                </li>
+              </ol>
             </div>
           </div>
           <div class="btn-row">
-            <a class="btn btn-primary" href="#">Add to Google Calendar</a> <!-- TODO: calendar subscribe link -->
-            <a class="btn" href="#">GT Engage</a> <!-- TODO: Engage page -->
+            <a class="btn btn-primary" href="trackmania-rl.ics" download>Download all four dates (.ics)</a>
+            <a class="btn" href="https://groupme.com/join_group/118019435/qT4XIPmv">Updates in GroupMe</a>
           </div>
+          <p class="calendar-download-note">Imports save dates as all-day placeholders, not all-day workshops. Check GroupMe for time and room updates; downloaded dates do not update automatically.</p>
         </section>
 
         <section class="lg-frost panel reveal" aria-labelledby="past">
@@ -103,23 +150,28 @@
   <footer class="footer">
     <div class="container footer-inner">
       <a href="index.html" aria-label="MACS@GT home"><img class="footer-logo logo-light" src="assets/logo-light.png" alt="" width="41" height="30"><img class="footer-logo logo-dark" src="assets/logo.png" alt="" width="41" height="30"></a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
           <li><a href="events.html">Events</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="resources.html">Resources</a></li>
-        <li><a href="join.html">Join</a></li>
-        <!-- TODO: replace # with real links -->
-        <li><a href="#">GroupMe</a></li>
-        <li><a href="#">Mailing list</a></li>
-        <li><a href="#">GT Engage</a></li>
-        <li><a href="mailto:you@gatech.edu">Email</a></li>
-      </ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="join.html">Join</a></li>
+        </ul>
+        <!-- TODO: replace # with real links (requested in docs/content-requests.md) -->
+        <ul aria-label="Club channels">
+          <li><a href="https://groupme.com/join_group/118019435/qT4XIPmv">GroupMe</a></li>
+          <li><a href="https://docs.google.com/forms/d/1scISAU35S8SRatS_LRov-f5QKVNqRLg_BHPDNO-BBR4/viewform?usp=sf_link">Membership form</a></li>
+          <li><a href="https://gatech.campuslabs.com/engage/organization/macs">GT Engage</a></li>
+          <li><a href="mailto:you@gatech.edu">Email</a></li>
+        </ul>
+      </nav>
       <small>&copy; <span class="year">2026</span> MACS@GT</small>
     </div>
   </footer>
 
   <script src="js/main.js"></script>
+  <script type="module" src="js/calendar.js"></script>
   <script type="module" src="js/dev-feedback.js"></script>
 </body>
 </html>
