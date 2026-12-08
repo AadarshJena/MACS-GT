@@ -2,9 +2,9 @@
 
 ## Current work
 
-- Owner: **none**. All work is committed on the local branch
-  `tower-redesign` (two commits on top of `main`). Nothing is pushed; pushing
-  the branch does not deploy, merging it into `main` does.
+- Owner: **none**. All work is in pull request
+  https://github.com/AadarshJena/MACS-GT/pull/1 (branch `tower-redesign`).
+  Merging it into `main` deploys the site; nothing is live before that.
 - Claude's combined "Tower" design is **done** (December 7,
   2026) in `MACS website/`: the original Tech Tower painting + S1 + the motion
   pass, at a reviewer's request. **Nick picked Tower** ("I really like
@@ -109,9 +109,14 @@
     with reduced motion; no console errors. Visitors without JavaScript get
     both paintings, as before (lazy loading is off without scripting).
   - `versions/s1-motion/` was not changed.
-- Git (December 7, 2026): Nick asked to commit the work on a branch. Local
-  branch `tower-redesign`: `c37785d` (the whole redesign, tooling and docs),
-  then the lazy paintings. `.impeccable/` (review screenshots) is left
+- Git (December 7, 2026): Nick asked to commit the work on a branch, then
+  to open a pull request. Branch `tower-redesign`: `2f23766` (the whole
+  redesign, tooling and docs), `d1b72bc` (lazy paintings), then this note.
+  Nick's GitHub account (Npatel755) cannot push to `AadarshJena/MACS-GT`, so
+  the branch is on Nick's fork, `Npatel755/MACS-GT` (git remote `fork`), and
+  PR #1 asks to merge it into `main`. At Nick's request the commits use
+  GitHub's no-reply address (set in this repo's local git config), not a
+  personal email. `.impeccable/` (review screenshots) is left
   uncommitted. New `.gitattributes` keeps `.ics` files CRLF; with autocrlf
   they would otherwise be stored and deployed with LF.
 - On hold (Nick, December 7, 2026): RSVP forms on the site, a custom domain
