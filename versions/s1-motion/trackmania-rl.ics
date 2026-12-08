@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MACS GT//Trackmania RL//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MACS@GT Trackmania RL
+X-WR-TIMEZONE:America/New_York
+BEGIN:VEVENT
+UID:macs-trackmania-rl-1-20270126@macs-gt
+DTSTAMP:20261206T034321Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:MACS@GT Trackmania RL - Session 1
+DESCRIPTION:Save the date. Time and location TBA. This is an all-day placeh
+ older\, not an all-day workshop. Check GroupMe for updates. Imported dates
+  do not update automatically.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:macs-trackmania-rl-2-20270202@macs-gt
+DTSTAMP:20261206T034321Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:MACS@GT Trackmania RL - Session 2
+DESCRIPTION:Save the date. Time and location TBA. This is an all-day placeh
+ older\, not an all-day workshop. Check GroupMe for updates. Imported dates
+  do not update automatically.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:macs-trackmania-rl-3-20270209@macs-gt
+DTSTAMP:20261206T034321Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:MACS@GT Trackmania RL - Session 3
+DESCRIPTION:Save the date. Time and location TBA. This is an all-day placeh
+ older\, not an all-day workshop. Check GroupMe for updates. Imported dates
+  do not update automatically.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:macs-trackmania-rl-4-20270216@macs-gt
+DTSTAMP:20261206T034321Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:MACS@GT Trackmania RL - Session 4
+DESCRIPTION:Save the date. Time and location TBA. This is an all-day placeh
+ older\, not an all-day workshop. Check GroupMe for updates. Imported dates
+  do not update automatically.
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+SEQUENCE:0
+END:VEVENT
+END:VCALENDAR

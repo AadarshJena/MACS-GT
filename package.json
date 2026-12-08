@@ -1,0 +1,12 @@
+{
+  "name": "macs-gt-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free local tooling for the MACS@GT static site",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "dev:s1": "node scripts/serve.mjs --root versions/s1-motion --port 3001",
+    "check": "node scripts/check.mjs"
+  }
+}

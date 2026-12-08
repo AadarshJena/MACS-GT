@@ -1,0 +1,2 @@
+# iCalendar files must use CRLF line endings (RFC 5545), including in the Linux deploy checkout
+*.ics text eol=crlf

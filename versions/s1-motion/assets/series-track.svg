@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <!-- Train and Race your own Trackmania AI: a top-down circuit with the learned racing line.
+       Drawn in code to sit in the site's painted pastel world. No game branding. -->
+  <defs>
+    <path id="track" d="M 230 560 C 150 420 250 250 420 245 S 640 335 725 230 S 965 100 1030 250 S 905 470 985 565 S 830 705 600 645 S 305 705 230 560 Z"/>
+    <pattern id="checker" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#F5F1E8"/>
+      <rect width="8" height="8" fill="#1E2A44"/>
+      <rect x="8" y="8" width="8" height="8" fill="#1E2A44"/>
+    </pattern>
+  </defs>
+
+  <!-- Field -->
+  <rect width="1200" height="800" fill="#C9D8BC"/>
+  <!-- Contour lines, like a survey map -->
+  <g fill="none" stroke="#B3C6A4" stroke-width="2">
+    <ellipse cx="620" cy="440" rx="560" ry="330"/>
+    <ellipse cx="620" cy="440" rx="470" ry="270"/>
+    <ellipse cx="640" cy="430" rx="330" ry="170"/>
+    <ellipse cx="660" cy="420" rx="190" ry="80"/>
+    <path d="M 0 120 C 220 70 360 130 520 90 S 860 20 1200 70"/>
+    <path d="M 0 740 C 260 700 420 760 640 730 S 980 690 1200 720"/>
+  </g>
+
+  <!-- Trees, as soft dots from above -->
+  <g fill="#A9C298">
+    <circle cx="110" cy="200" r="34"/><circle cx="160" cy="236" r="26"/><circle cx="1110" cy="640" r="38"/>
+    <circle cx="1060" cy="690" r="26"/><circle cx="560" cy="470" r="30"/><circle cx="612" cy="500" r="22"/>
+    <circle cx="1120" cy="150" r="28"/><circle cx="90" cy="690" r="30"/>
+  </g>
+
+  <!-- Track: kerb edge, asphalt, center seam -->
+  <use href="#track" fill="none" stroke="#9FB38F" stroke-width="96" stroke-linejoin="round"/>
+  <use href="#track" fill="none" stroke="#F3EEE3" stroke-width="84" stroke-linejoin="round"/>
+  <use href="#track" fill="none" stroke="#E3DCCD" stroke-width="2" stroke-dasharray="14 18"/>
+
+  <!-- Start / finish line -->
+  <g transform="translate(212 520) rotate(-28)">
+    <rect x="-46" y="-8" width="92" height="16" fill="url(#checker)"/>
+  </g>
+
+  <!-- The learned racing line: hugs the apexes, the one accent in the image -->
+  <path d="M 258 556 C 190 425 285 280 425 272 S 650 350 735 255 S 948 138 1000 258 S 878 478 958 552 S 822 676 606 622 S 330 678 258 556 Z"
+        fill="none" stroke="#34507C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Earlier, worse attempts: faint, wide of the apexes -->
+  <path d="M 214 566 C 128 420 240 228 416 222 S 632 318 718 210 S 985 70 1056 248 S 930 466 1010 578 S 840 730 594 668 S 286 728 214 566 Z"
+        fill="none" stroke="#34507C" stroke-opacity="0.22" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+
+  <!-- Apex markers -->
+  <g fill="#F5F1E8" stroke="#34507C" stroke-width="3">
+    <circle cx="425" cy="272" r="7"/><circle cx="1000" cy="258" r="7"/><circle cx="606" cy="622" r="7"/>
+  </g>
+
+  <!-- Car on the line -->
+  <g transform="translate(812 196) rotate(-24)">
+    <rect x="-24" y="-12" width="48" height="24" rx="8" fill="#EAD38C" stroke="#1E2A44" stroke-width="3"/>
+    <rect x="2" y="-7" width="12" height="14" rx="3" fill="#1E2A44" opacity="0.85"/>
+  </g>
+</svg>
